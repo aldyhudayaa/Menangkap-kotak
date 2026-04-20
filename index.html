@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Square Catch</title>
+    <style>
+        body { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; font-family: sans-serif; overflow: hidden; background: #f0f0f0; }
+        #game-container { position: relative; width: 400px; height: 400px; background: white; border: 2px solid #333; cursor: crosshair; }
+        #target { position: absolute; width: 40px; height: 40px; background: #ff4757; border-radius: 8px; transition: 0.1s; }
+        .stats { margin-bottom: 10px; font-size: 1.2rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="stats">Skor: <span id="score">0</span></div>
+    <div id="game-container">
+        <div id="target"></div>
+    </div>
+
+    <script>
+        // --- SHARED LOGIC / UTILS ---
+        // Fungsi ini bisa dipindah ke file mana pun karena mandiri
+        const utils = {
+            getRandomPos: (max) => Math.floor(Math.random() * (max - 40)),
+            getRandomColor: () => `#${Math.floor(Math.random()*16777215).toString(16)}`
+        };
+
+        // --- GAME LOGIC ---
+        const target = document.getElementById('target');
+        const scoreEl = document.getElementById('score');
+        const container = document.getElementById('game-container');
+        
+        let score = 0;
+
+        function moveTarget() {
+            // Memanggil fungsi dari objek 'utils'
+            const newX = utils.getRandomPos(container.clientWidth);
+            const newY = utils.getRandomPos(container.clientHeight);
+            
+            target.style.left = `${newX}px`;
+            target.style.top = `${newY}px`;
+            target.style.backgroundColor = utils.getRandomColor();
+        }
+
+        target.addEventListener('mousedown', () => {
+            score++;
+            scoreEl.innerText = score;
+            moveTarget();
+        });
+
+        // Inisialisasi posisi pertama
+        moveTarget();
+    </script>
+</body>
+</html>
